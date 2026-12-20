@@ -1,113 +1,113 @@
 # X Video GIFs Media Downloader
 
-Extensión para **Firefox** (escritorio y Android) que te permite descargar los videos y GIFs de X (Twitter) en su calidad original, con un clic derecho.
+A **Firefox** extension (desktop and Android) that lets you download videos and GIFs from X (Twitter) in their original quality with a right-click.
 
-> Haz clic derecho sobre cualquier video o GIF en X y elige **Download**.
+> Right-click any video or GIF on X and choose **Download**.
 
-## Características
+## Features
 
-- **Videos:** abre el MP4 original de mayor calidad en una pestaña nueva, listo para guardar con el reproductor nativo de Firefox (*Guardar video como…*).
-- **GIFs:** X guarda los GIFs como MP4, así que la extensión los convierte a un `.gif` real y te lo muestra como imagen, para que lo guardes con *Guardar imagen como…*.
-- **Menú contextual inteligente:** la opción "Download" solo aparece cuando haces clic derecho sobre un video o GIF.
-- **Funciona con tweets citados:** identifica correctamente el video del tweet principal o del citado.
-- **Compatible con Firefox para Android:** como allí no existe el menú contextual, la extensión muestra un botón sobre el video.
-- **Sin cuentas ni claves de API.**
+- **Videos:** opens the highest-quality original MP4 in a new tab, ready to save with Firefox's native player (*Save Video As…*).
+- **GIFs:** X stores GIFs as MP4 files, so the extension converts them into a real `.gif` and shows it as an image, so you can save it with *Save Image As…*.
+- **Smart context menu:** the "Download" option only appears when you right-click a video or GIF.
+- **Works with quoted tweets:** correctly identifies whether the video belongs to the main tweet or the quoted one.
+- **Firefox for Android support:** since Android has no context menu API, the extension injects a button over the video instead.
+- **No accounts or API keys required.**
 
-## Requisitos
+## Requirements
 
-| Plataforma | Versión mínima de Firefox |
+| Platform | Minimum Firefox version |
 |---|---|
-| Escritorio | 140.0 |
+| Desktop | 140.0 |
 | Android | 142.0 |
 
-## Instalación
+## Installation
 
-### Desde Firefox Add-ons
+### From Firefox Add-ons
 
-Próximamente. <!-- Reemplaza esta línea con el enlace a AMO cuando esté publicada -->
+Coming soon. <!-- Replace this line with the AMO link once published -->
 
-### Instalación temporal (para desarrollo o pruebas)
+### Temporary install (for development or testing)
 
-1. Clona o descarga este repositorio.
-2. Abre Firefox y ve a `about:debugging#/runtime/this-firefox`.
-3. Pulsa **Cargar complemento temporal…**
-4. Selecciona el archivo `manifest.json` de la carpeta del proyecto.
+1. Clone or download this repository.
+2. Open Firefox and go to `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on…**
+4. Select the `manifest.json` file from the project folder.
 
-La extensión temporal se elimina al cerrar Firefox.
+The temporary extension is removed when you close Firefox.
 
-## Uso
+## Usage
 
-1. Entra a [x.com](https://x.com) y busca un tweet con video o GIF.
-2. Haz clic derecho sobre el video.
-3. Elige **Download**.
-4. Se abrirá una pestaña nueva:
-   - **Video:** guárdalo con clic derecho → *Guardar video como…* (o `Ctrl+S`).
-   - **GIF:** espera a que termine la conversión y guárdalo con clic derecho → *Guardar imagen como…*.
+1. Go to [x.com](https://x.com) and find a tweet with a video or GIF.
+2. Right-click the video.
+3. Choose **Download**.
+4. A new tab opens:
+   - **Video:** save it with right-click → *Save Video As…* (or `Ctrl+S`).
+   - **GIF:** wait for the conversion to finish, then save it with right-click → *Save Image As…*.
 
-## Cómo funciona
+## How it works
 
-1. **Captura de la fuente principal.** Mientras navegas, el script de fondo lee (sin modificarlas) las respuestas de la API que X ya carga para mostrar los tweets. De ahí extrae las variantes MP4 de cada video y elige la de mayor bitrate.
-2. **Detección del video.** Al hacer clic derecho, el content script identifica el video bajo el cursor y a qué tweet pertenece.
-3. **Respaldo.** Si no se capturó el MP4 de ese video, se consulta la API pública de [FixTweet](https://github.com/FixTweet/FxTwitter) (`api.fxtwitter.com`) para obtenerlo.
-4. **Descarga.** Los videos se abren directamente. Los GIFs se decodifican en la página `viewer.html`, fotograma a fotograma (25 FPS), y se codifican como GIF con [gifenc](https://github.com/mattdesl/gifenc).
+1. **Primary source.** While you browse, the background script reads (without modifying) the API responses that X already loads to render tweets. It extracts the MP4 variants of every video and picks the one with the highest bitrate.
+2. **Video detection.** When you right-click, the content script identifies the video under the cursor and the tweet it belongs to.
+3. **Fallback.** If the MP4 for that video wasn't captured, the extension queries the public [FixTweet](https://github.com/FixTweet/FxTwitter) API (`api.fxtwitter.com`) to find it.
+4. **Download.** Videos are opened directly. GIFs are decoded frame by frame (25 FPS) in the `viewer.html` page and encoded as a GIF with [gifenc](https://github.com/mattdesl/gifenc).
 
-## Permisos y privacidad
+## Permissions and privacy
 
-| Permiso | Para qué se usa |
+| Permission | What it's used for |
 |---|---|
-| `menus` | Mostrar la opción "Download" en el menú contextual. |
-| `webRequest` + `webRequestBlocking` | Leer las respuestas de la API de X para encontrar las URLs de los videos. |
-| `x.com`, `twitter.com`, `mobile.twitter.com`, `api.x.com`, `api.twitter.com` | Ejecutar la extensión y leer los datos de los tweets. |
-| `video.twimg.com` | Descargar el video o GIF original. |
-| `api.fxtwitter.com` | Servicio de respaldo para localizar el MP4 de un tweet. |
+| `menus` | Showing the "Download" option in the context menu. |
+| `webRequest` + `webRequestBlocking` | Reading X's API responses to find video URLs. |
+| `x.com`, `twitter.com`, `mobile.twitter.com`, `api.x.com`, `api.twitter.com` | Running the extension and reading tweet data. |
+| `video.twimg.com` | Downloading the original video or GIF. |
+| `api.fxtwitter.com` | Fallback service to locate a tweet's MP4. |
 
-- La extensión **no recopila, almacena ni envía** tus datos a ningún servidor propio.
-- La única petición a un servicio externo es la de respaldo a FixTweet, y solo ocurre cuando no se pudo obtener el video desde el tráfico de X. En esa consulta se envía el ID del tweet.
-- Todo el procesamiento de GIFs ocurre localmente en tu navegador.
+- The extension **does not collect, store, or send** your data to any server of its own.
+- The only request to an external service is the fallback to FixTweet, and it only happens when the video couldn't be obtained from X's own traffic. That request includes the tweet ID.
+- All GIF processing happens locally in your browser.
 
-## Limitaciones conocidas
+## Known limitations
 
-- Algunos videos solo se ofrecen por *streaming* (sin MP4 directo), por ejemplo ciertos contenidos restringidos a cuentas Premium. En esos casos la extensión te avisará de que no puede descargarlos.
-- Si cambia el formato de las respuestas de X, la detección puede dejar de funcionar hasta que se actualice la extensión.
-- Los GIFs largos o de alta resolución pueden tardar unos segundos en convertirse.
-- Si recibes un error, recarga la página de X (`F5`) e inténtalo de nuevo.
+- Some videos are only offered as a stream (no direct MP4), for example certain content restricted to Premium accounts. In those cases the extension will tell you it can't download them.
+- If X changes the format of its API responses, detection may stop working until the extension is updated.
+- Long or high-resolution GIFs can take a few seconds to convert.
+- If you get an error, reload the X page (`F5`) and try again.
 
-## Estructura del proyecto
+## Project structure
 
 ```
-├── manifest.json      # Configuración de la extensión (Manifest V3)
-├── background.js      # Intercepta respuestas de X, menú contextual y descargas
-├── resolver.js        # Extrae los MP4 de la API de X y consulta FixTweet como respaldo
-├── content.js         # Detecta el video bajo el cursor y su tweet
-├── viewer.html        # Página que muestra el GIF convertido
-├── viewer.js          # Convierte el MP4 de un GIF en un archivo .gif
-├── icons/             # Iconos de la extensión
+├── manifest.json      # Extension configuration (Manifest V3)
+├── background.js      # Intercepts X responses, context menu, and downloads
+├── resolver.js        # Extracts MP4s from X's API and queries FixTweet as a fallback
+├── content.js         # Detects the video under the cursor and its tweet
+├── viewer.html        # Page that displays the converted GIF
+├── viewer.js          # Converts a GIF's MP4 into a .gif file
+├── icons/             # Extension icons
 └── vendor/
-    ├── gifenc.esm.js  # Codificador de GIF
+    ├── gifenc.esm.js  # GIF encoder
     └── GIFENC-LICENSE.md
 ```
 
-## Compilar el paquete
+## Building the package
 
-Para generar el `.zip` que se sube a Firefox Add-ons, comprime el **contenido** de la carpeta (no la carpeta en sí), de modo que `manifest.json` quede en la raíz del zip:
+To generate the `.zip` you upload to Firefox Add-ons, compress the **contents** of the folder (not the folder itself), so that `manifest.json` sits at the root of the zip:
 
 ```bash
 zip -r -X x-media-downloader.zip manifest.json resolver.js background.js content.js viewer.html viewer.js icons vendor
 ```
 
-> **Importante:** el ID de la extensión (`browser_specific_settings.gecko.id` en `manifest.json`) debe ser único y mantenerse igual en todas las versiones.
+> **Important:** the extension ID (`browser_specific_settings.gecko.id` in `manifest.json`) must be unique and must stay the same across all versions.
 
-## Aviso legal
+## Disclaimer
 
-Este proyecto **no está afiliado, respaldado ni patrocinado por X Corp.** "X" y "Twitter" son marcas de sus respectivos propietarios.
+This project is **not affiliated with, endorsed by, or sponsored by X Corp.** "X" and "Twitter" are trademarks of their respective owners.
 
-Descarga únicamente contenido que tengas derecho a guardar. Respeta los derechos de autor de los creadores y los términos de servicio de X. El uso de esta herramienta es responsabilidad de quien la utiliza.
+Only download content you have the right to save. Respect creators' copyrights and X's terms of service. You are responsible for how you use this tool.
 
-## Créditos
+## Credits
 
-- [gifenc](https://github.com/mattdesl/gifenc) por Matt DesLauriers, licencia MIT.
-- [FixTweet / FxTwitter](https://github.com/FixTweet/FxTwitter) como servicio de respaldo.
+- [gifenc](https://github.com/mattdesl/gifenc) by Matt DesLauriers, MIT license.
+- [FixTweet / FxTwitter](https://github.com/FixTweet/FxTwitter) as a fallback service.
 
-## Licencia
+## License
 
-Elige y añade aquí la licencia de tu proyecto (por ejemplo, MIT) y agrega el archivo `LICENSE` al repositorio.
+Choose and add your project's license here (for example, MIT) and add a `LICENSE` file to the repository.
