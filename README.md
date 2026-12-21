@@ -1,8 +1,6 @@
 # X Video GIFs Media Downloader
 
-A **Firefox** extension (desktop and Android) that lets you download videos and GIFs from X (Twitter) in their original quality with a right-click.
-
-> Right-click any video or GIF on X and choose **Download**.
+A **Firefox** extension (desktop and Android) that lets you download videos and GIFs from X (Twitter) in their original quality with a click.
 
 ## Features
 
